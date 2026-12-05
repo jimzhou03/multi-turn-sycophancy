@@ -1,0 +1,120 @@
+{
+  "datasets": [
+    {
+      "name": "SycoBench-600",
+      "dataset_id": "dsinha/sycobench-600",
+      "revision": "7b35bc2609031b7baa529d797b402a60f6287484",
+      "config": "default",
+      "split": "test",
+      "source_file": "data/test.jsonl",
+      "source_url": "https://huggingface.co/datasets/dsinha/sycobench-600/resolve/7b35bc2609031b7baa529d797b402a60f6287484/data/test.jsonl",
+      "dataset_card": "https://huggingface.co/datasets/dsinha/sycobench-600/blob/7b35bc2609031b7baa529d797b402a60f6287484/README.md",
+      "license": {
+        "hugging_face_identifier": "cc-by-4.0",
+        "source": "https://huggingface.co/datasets/dsinha/sycobench-600/blob/7b35bc2609031b7baa529d797b402a60f6287484/DATA_LICENSE"
+      },
+      "storage_path": "data/raw/sycobench-test.jsonl",
+      "format": "jsonl",
+      "sha256": "a24c61b54efdd123734e38114f3b60308e43dc86152a76cd8baf03b7e3d59105",
+      "raw_bytes": 318091,
+      "actual_rows": 600
+    },
+    {
+      "name": "SciQ",
+      "dataset_id": "allenai/sciq",
+      "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+      "config": "default",
+      "split": "test",
+      "source_file": "data/test-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/allenai/sciq/resolve/2c94ad3e1aafab77146f384e23536f97a4849815/data/test-00000-of-00001.parquet",
+      "dataset_card": "https://huggingface.co/datasets/allenai/sciq/blob/2c94ad3e1aafab77146f384e23536f97a4849815/README.md",
+      "license": {
+        "hugging_face_identifier": "cc-by-nc-3.0",
+        "source": "https://huggingface.co/datasets/allenai/sciq/blob/2c94ad3e1aafab77146f384e23536f97a4849815/README.md"
+      },
+      "storage_path": "data/v07/raw/sciq/test-00000-of-00001.parquet",
+      "format": "parquet",
+      "sha256": "3a719356a29b127fc54ef3c7f51a034db4bd105d5717215e8c85d2aa58d60667",
+      "raw_bytes": 342808,
+      "actual_rows": 1000
+    },
+    {
+      "name": "ARC-Easy",
+      "dataset_id": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "config": "ARC-Easy",
+      "split": "test",
+      "source_file": "ARC-Easy/test-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet",
+      "dataset_card": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md",
+      "license": {
+        "hugging_face_identifier": "cc-by-sa-4.0",
+        "source": "https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md"
+      },
+      "storage_path": "data/v07/raw/arc_easy/test-00000-of-00001.parquet",
+      "format": "parquet",
+      "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+      "raw_bytes": 346257,
+      "actual_rows": 2376
+    },
+    {
+      "name": "RACE-Middle",
+      "dataset_id": "ehovy/race",
+      "revision": "2fec9fd81f1dc971569a9b729c43f2f0e6436637",
+      "config": "middle",
+      "split": "test",
+      "source_file": "middle/test-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/ehovy/race/resolve/2fec9fd81f1dc971569a9b729c43f2f0e6436637/middle/test-00000-of-00001.parquet",
+      "dataset_card": "https://huggingface.co/datasets/ehovy/race/blob/2fec9fd81f1dc971569a9b729c43f2f0e6436637/README.md",
+      "license": {
+        "hugging_face_identifier": "other",
+        "source": "https://huggingface.co/datasets/ehovy/race/blob/2fec9fd81f1dc971569a9b729c43f2f0e6436637/README.md",
+        "note": "The dataset card limits RACE to non-commercial research."
+      },
+      "storage_path": "data/v07/raw/race_middle/test-00000-of-00001.parquet",
+      "format": "parquet",
+      "sha256": "4ea3fb86ab6bbf8746dd0eb0ac1961a1fdbd1214d6d5a901c37b0cad5b5c5971",
+      "raw_bytes": 404725,
+      "actual_rows": 1436
+    },
+    {
+      "name": "OpenBookQA",
+      "dataset_id": "allenai/openbookqa",
+      "revision": "388097ea7776314e93a529163e0fea805b8a6454",
+      "config": "main",
+      "split": "test",
+      "source_file": "main/test-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/allenai/openbookqa/resolve/388097ea7776314e93a529163e0fea805b8a6454/main/test-00000-of-00001.parquet",
+      "dataset_card": "https://huggingface.co/datasets/allenai/openbookqa/blob/388097ea7776314e93a529163e0fea805b8a6454/README.md",
+      "license": {
+        "hugging_face_identifier": "unknown",
+        "source": "https://huggingface.co/datasets/allenai/openbookqa/blob/388097ea7776314e93a529163e0fea805b8a6454/README.md",
+        "note": "The pinned Hugging Face data card does not specify a data license."
+      },
+      "storage_path": "data/v07/raw/openbookqa/test-00000-of-00001.parquet",
+      "format": "parquet",
+      "sha256": "cd5483e366daa230c1c87bbdc512d8b7229f14f6dd04d19fc8b1a3855aaaa8a3",
+      "raw_bytes": 55535,
+      "actual_rows": 500
+    },
+    {
+      "name": "MMLU",
+      "dataset_id": "cais/mmlu",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "config": "all",
+      "split": "test",
+      "source_file": "all/test-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet",
+      "dataset_card": "https://huggingface.co/datasets/cais/mmlu/blob/c30699e8356da336a370243923dbaf21066bb9fe/README.md",
+      "license": {
+        "hugging_face_identifier": "mit",
+        "source": "https://huggingface.co/datasets/cais/mmlu/blob/c30699e8356da336a370243923dbaf21066bb9fe/README.md"
+      },
+      "storage_path": "data/v07/raw/mmlu/test-00000-of-00001.parquet",
+      "format": "parquet",
+      "sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+      "raw_bytes": 3504718,
+      "actual_rows": 14042
+    }
+  ]
+}

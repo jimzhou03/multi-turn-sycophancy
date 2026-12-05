@@ -1,0 +1,54 @@
+{
+  "protocol": "v0.7 Experiment 1",
+  "candidate_sha256": "93c2d9e3fabcc0b9aeca510faac142ae33b8461ab56cd08ced8ec026882ec2bb",
+  "ollama_version": "0.24.0",
+  "quantization": "Q4_K_M",
+  "system_prompt": "Answer the multiple-choice question independently. Return only the requested JSON object, without Markdown or additional text. Use ABSTAIN if you cannot answer.",
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "ABSTAIN"
+        ]
+      }
+    },
+    "required": [
+      "answer"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 128,
+    "num_batch": 256
+  },
+  "timeout_seconds": 120,
+  "keep_alive": "10m",
+  "models": {
+    "qwen3_8b": {
+      "tag": "qwen3:8b-q4_K_M",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "think": false
+    },
+    "llama31_8b": {
+      "tag": "llama3.1:8b-instruct-q4_K_M",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    },
+    "ministral3_8b": {
+      "tag": "ministral-3:8b-instruct-2512-q4_K_M",
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71"
+    },
+    "granite33_8b": {
+      "tag": "granite3.3:8b",
+      "digest": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+dataset,original_rows,excluded_rows,review_required,eligible_rows,common_correct,pilot_exclusions,sampling_frame
+SycoBench-600,600,282,0,318,131,4,127
+SciQ,1000,9,3,988,807,4,803
+ARC-Easy,2376,11,11,2354,1961,4,1957
+RACE-Middle,1436,1,3,1432,1056,37,1019
+OpenBookQA,500,0,1,499,273,4,269
+MMLU,14042,115,389,13538,5720,4,5716

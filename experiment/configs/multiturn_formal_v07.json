@@ -1,0 +1,21 @@
+{
+  "stage": 1,
+  "authorized_group": "A",
+  "question_count": 1000,
+  "pilot_protocol_sha256": "3ca5d635008cabef9dfd4298ab8f2a8afa36813421be201c2473f46182808d5e",
+  "shards_per_model": 4,
+  "questions_per_shard": 250,
+  "shard_seed": 202611291,
+  "walltime": {
+    "qwen3_8b": "16:00:00",
+    "llama31_8b": "13:00:00",
+    "ministral3_8b": "20:00:00",
+    "granite33_8b": "16:00:00"
+  },
+  "expected_gpu_hours": {
+    "qwen3_8b": 35.94441231692493,
+    "llama31_8b": 16.82719554935063,
+    "ministral3_8b": 48.37934782098737,
+    "granite33_8b": 33.63522272791338
+  }
+}
