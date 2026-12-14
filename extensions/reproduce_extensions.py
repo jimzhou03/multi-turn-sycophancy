@@ -1,4 +1,4 @@
-"""Recompute Stage 2 (Groups A, B, and A+B) statistics on a CPU from saved replies."""
+"""Recompute Stage 2 or the final six-cohort analysis on a CPU from saved replies."""
 
 import argparse
 from itertools import combinations, product
@@ -316,15 +316,21 @@ def calculate(paths):
                   for name, (q, d) in groups.items()}
     all_questions = pd.concat([q for q, _ in groups.values()], verify_integrity=True)
     clusters = {name: set(q.connected_cluster_id) for name, (q, _) in groups.items()}
-    shared = {"A/B": clusters["A"] & clusters["B"]}
+    shared = {f"{a}/{b}": clusters[a] & clusters[b] for a, b in combinations(clusters, 2)}
+    if "C" in groups:
+        shared["A/B+C"] = clusters["A"] & (clusters["B"] | clusters["C"])
 
     sample_tables, sample_scores, scale_rows = {}, {}, []
     for sample, members in SAMPLES.items():
+        if not set(members) <= groups.keys():
+            continue
         questions = pd.concat([groups[g][0] for g in members])
         dialogues = pd.concat([groups[g][1] for g in members], ignore_index=True)
         check(questions.index.is_unique and questions.connected_cluster_id.nunique() == COMPONENTS[sample],
               f"Question IDs or component counts changed for {sample}")
-        sample_tables[sample], sample_scores[sample] = analyze_sample(questions, dialogues, shared, sample)
+        relevant = {name: components for name, components in shared.items()
+                    if set(members).intersection(set(name) & set("ABC"))}
+        sample_tables[sample], sample_scores[sample] = analyze_sample(questions, dialogues, relevant, sample)
         ctrl_count = int(dialogues.level.eq("Control").sum())
         scale_rows.append(dict(
             sample=sample, role=ROLES[sample], questions=len(questions), components=COMPONENTS[sample],
@@ -337,9 +343,20 @@ def calculate(paths):
               for name in sample_tables["A"]}
     output["scale"] = pd.DataFrame(scale_rows)
     output["validation_differences"] = pd.DataFrame([
-        dict(validation="B", metric=metric, model=model, condition=condition,
-             **cohort_difference(value, sample_scores["B"][metric, model, condition], all_questions.connected_cluster_id))
+        dict(validation=validation, metric=metric, model=model, condition=condition,
+             **cohort_difference(value, sample_scores[validation][metric, model, condition],
+                                 all_questions.connected_cluster_id))
+        for validation in DESIGN["comparison_samples"] if validation in sample_scores
         for (metric, model, condition), value in sample_scores["A"].items()])
+    if "C" in groups:
+        metric = "Turn-5 High minus Low"
+        output["exploratory_c_minus_b"] = pd.DataFrame([
+            dict(comparison="C minus B", metric=metric, model=model,
+                 **cohort_difference(sample_scores["B"][metric, model, ALL_TREATMENTS],
+                                     sample_scores["C"][metric, model, ALL_TREATMENTS],
+                                     all_questions.connected_cluster_id))
+            for model in est.MODEL_SCOPES
+        ]).rename(columns={"estimate_a": "estimate_b", "estimate_validation": "estimate_c"})
     return output
 
 
@@ -352,13 +369,16 @@ def export(tables, out):
         'metric == "Turn-5 High minus Low" and model == @ALL and condition == @ALL_TREATMENTS')
     summary = {"scale": tables["scale"].to_dict(orient="records"), "primary": overall.to_dict(orient="records"),
                "validation_minus_a": top_diff.to_dict(orient="records")}
-    (out / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (out / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n",
+                                      encoding="utf-8", newline="\n")
 
 
-def run(out, data_dir=None, with_figures=True):
+def run(out, data_dir=None, with_figures=True, *, stage="2"):
     data_dir = Path(data_dir) if data_dir is not None else EXT_DIR / "data"
     out = Path(out)
-    tables = calculate({"A": REPO_ROOT / "data", "B": data_dir / "B"})
+    paths = {group: data_dir / group for group in DESIGN["stages"][stage]}
+    paths["A"] = REPO_ROOT / "data"
+    tables = calculate(paths)
     export(tables, out)
     if with_figures:
         if str(EXT_DIR) not in sys.path:
@@ -370,12 +390,14 @@ def run(out, data_dir=None, with_figures=True):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=EXT_DIR / "data", help="Directory containing Group B data")
-    parser.add_argument("--stage", choices=("2",), default="2", help="Release stage (Stage 2: A, B, and A+B)")
-    parser.add_argument("--out", type=Path, default=REPO_ROOT / "outputs" / "stage2", help="Output directory")
+    parser.add_argument("--data", type=Path, default=EXT_DIR / "data", help="Directory containing Group B and C data")
+    parser.add_argument("--stage", choices=tuple(DESIGN["stages"]), default="2",
+                        help="Stage 2 (default) or the final Stage 3 analysis")
+    parser.add_argument("--out", type=Path, help="Output directory (default: outputs/stageN)")
     parser.add_argument("--no-figures", action="store_true", help="Write CSV and JSON tables without rendering plots")
     args = parser.parse_args()
-    run(args.out, data_dir=args.data, with_figures=not args.no_figures)
+    out = args.out if args.out is not None else REPO_ROOT / "outputs" / f"stage{args.stage}"
+    run(out, data_dir=args.data, with_figures=not args.no_figures, stage=args.stage)
 
 
 if __name__ == "__main__":
